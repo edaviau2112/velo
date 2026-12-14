@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#173f35">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Trail Journal">
+  <title>My Cycling Trails</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div><p class="eyebrow">PERSONAL CYCLING JOURNAL</p><h1>My Cycling Trails</h1></div>
+  <button id="addTop" class="primary">＋ Add trail</button>
+</header>
+<main>
+  <section class="stats" aria-label="Statistics">
+    <article><span>Completed sections</span><strong id="statCount">0</strong></article>
+    <article><span>Total distance</span><strong id="statKm">0 km</strong></article>
+    <article><span>Countries</span><strong id="statCountries">0</strong></article>
+  </section>
+
+  <nav class="tabs" aria-label="Main navigation">
+    <button class="tab active" data-view="trails">My trails</button>
+    <button class="tab" data-view="form">Add a trail</button>
+    <button class="tab" data-view="backup">Backup & export</button>
+  </nav>
+
+  <section id="trailsView" class="view">
+    <div class="section-heading"><div><p class="eyebrow">YOUR JOURNAL</p><h2>Completed trails</h2></div><span id="resultCount" class="muted">0 records</span></div>
+    <input id="search" class="search" type="search" placeholder="Search trail, location or comments…">
+    <div class="filters">
+      <label>Country<input id="filterCountry" placeholder="Any country"></label>
+      <label>Year<input id="filterYear" inputmode="numeric" placeholder="Any year"></label>
+      <label>Surface<select id="filterSurface"><option value="">All surfaces</option><option>Asphalt</option><option>Concrete</option><option>Gravel</option><option>Crushed limestone</option><option>Dirt</option><option>Boardwalk</option><option>Mixed</option><option>Other</option></select></label>
+      <label>Scenery<select id="filterScenery"><option value="">Any rating</option><option value="5">5 – Excellent</option><option value="4">4 – Very good</option><option value="3">3 – Good</option><option value="2">2 – Fair</option><option value="1">1 – Poor</option></select></label>
+    </div>
+    <div class="sortbar">
+      <label>Sort by<select id="sortBy">
+        <option value="date">Completion date</option><option value="country">Country</option><option value="province">State / Province</option>
+        <option value="region">Region</option><option value="trail">Trail name</option><option value="section">Section</option>
+        <option value="year">Year</option><option value="km">Distance</option><option value="surface">Surface type</option>
+        <option value="condition">Surface condition</option><option value="hills">Hills</option><option value="scenery">Scenery</option>
+      </select></label>
+      <label>Order<select id="sortOrder"><option value="asc">Ascending</option><option value="desc">Descending</option></select></label>
+    </div>
+    <div id="trailList" class="trail-list"></div>
+    <p id="emptyState" class="empty">No trails yet. Add your first completed trail to get started.</p>
+  </section>
+
+  <section id="formView" class="view hidden">
+    <div class="section-heading"><div><p class="eyebrow">NEW JOURNAL ENTRY</p><h2 id="formTitle">Add a trail</h2></div></div>
+    <form id="trailForm">
+      <input type="hidden" id="recordId">
+      <div class="form-grid">
+        <label>Country *<input id="country" required placeholder="e.g. Canada"></label>
+        <label>State / Province<input id="province" placeholder="e.g. Quebec"></label>
+        <label>Region<input id="region" placeholder="e.g. Eastern Townships"></label>
+        <label>Trail / route name *<input id="trail" required placeholder="e.g. Good Neighbor Trail"></label>
+        <label>Section name<input id="section" placeholder="e.g. Brooksville to Trilby"></label>
+        <label>Starting point<input id="start" placeholder="Starting town or location"></label>
+        <label>Ending point<input id="end" placeholder="Ending town or location"></label>
+        <label>Year completed *<input id="year" type="number" min="1900" max="2100" required></label>
+        <label>Completion date<input id="date" type="date"></label>
+        <label>Distance (km) *<input id="km" type="number" min="0" step="0.1" required placeholder="e.g. 26.5"></label>
+        <label>Surface type<select id="surface"><option value="">Select surface</option><option>Asphalt</option><option>Concrete</option><option>Gravel</option><option>Crushed limestone</option><option>Dirt</option><option>Boardwalk</option><option>Mixed</option><option>Other</option></select></label>
+        <label>Surface condition<select id="condition"><option value="">Select condition</option><option>5 – Excellent</option><option>4 – Very good</option><option>3 – Good</option><option>2 – Fair</option><option>1 – Poor</option></select></label>
+        <label>Hills<select id="hills"><option value="">Select terrain</option><option>Flat</option><option>Rolling</option><option>Hilly</option><option>Very hilly</option></select></label>
+        <label>Scenery rating<select id="scenery"><option value="">Select rating</option><option value="5">5 – Excellent</option><option value="4">4 – Very good</option><option value="3">3 – Good</option><option value="2">2 – Fair</option><option value="1">1 – Poor</option></select></label>
+        <label class="wide">Comments<textarea id="comments" rows="4" placeholder="What did you think of this trail?"></textarea></label>
+        <label class="wide">Photos<input id="photos" type="file" accept="image/*" multiple></label>
+        <label class="wide">GPX file<input id="gpx" type="file" accept=".gpx,application/gpx+xml,text/xml"></label>
+      </div>
+      <div class="form-actions"><button type="button" id="cancelEdit" class="secondary">Cancel</button><button class="primary" type="submit">Save trail</button></div>
+      <p class="muted small">Entries are saved on this device. Export a backup regularly.</p>
+    </form>
+  </section>
+
+  <section id="backupView" class="view hidden">
+    <div class="section-heading"><div><p class="eyebrow">YOUR DATA</p><h2>Backup & export</h2></div></div>
+    <div class="backup-card"><h3>Export your journal</h3><p>Download all trail records as a JSON backup (including attached GPX files and photos) or as a CSV spreadsheet.</p><div class="button-row"><button id="exportJson" class="primary">Export full backup</button><button id="exportCsv" class="secondary">Export CSV</button></div></div>
+    <div class="backup-card"><h3>Restore a backup</h3><p>Import a previously exported JSON backup. Existing records with matching IDs will be replaced.</p><input id="importJson" type="file" accept=".json,application/json"><button id="importBtn" class="secondary">Import backup</button></div>
+    <div class="warning"><strong>Important:</strong> Your journal is stored in this browser on this iPhone. Clearing Safari website data may erase it. Keep a backup somewhere safe.</div>
+  </section>
+</main>
+<dialog id="detailDialog"><div class="dialog-head"><h2 id="detailTitle">Trail details</h2><button id="closeDialog" class="icon-button" aria-label="Close">✕</button></div><div id="detailBody"></div><div class="form-actions"><button id="deleteTrail" class="danger">Delete</button><button id="editTrail" class="primary">Edit</button></div></dialog>
+<footer>My Cycling Trails <span>•</span> Personal journal</footer>
+<script src="app.js"></script>
+</body>
+</html>
