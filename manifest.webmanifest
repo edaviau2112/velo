@@ -1,6 +1,6 @@
 {
   "name": "My Cycling Trails",
-  "short_name": "Trail Journal",
+  "short_name": "Eric's Trail Journal",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#f4f7f4",
